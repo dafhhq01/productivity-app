@@ -2,22 +2,22 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/nav_dashboard"
-        android:icon="@android:drawable/ic_menu_info_details"
+        android:icon="@drawable/ic_dashboard"
         android:title="@string/nav_dashboard" />
     <item
         android:id="@+id/nav_tugas"
-        android:icon="@android:drawable/ic_menu_view"
+        android:icon="@drawable/ic_tugas"
         android:title="@string/nav_tugas" />
     <item
         android:id="@+id/nav_transaksi"
-        android:icon="@android:drawable/ic_menu_manage"
+        android:icon="@drawable/ic_transaksi"
         android:title="@string/nav_transaksi" />
     <item
         android:id="@+id/nav_budget"
-        android:icon="@android:drawable/ic_menu_agenda"
+        android:icon="@drawable/ic_budget"
         android:title="@string/nav_budget" />
     <item
         android:id="@+id/nav_investasi"
-        android:icon="@android:drawable/ic_menu_today"
+        android:icon="@drawable/ic_investasi"
         android:title="@string/nav_investasi" />
 </menu>

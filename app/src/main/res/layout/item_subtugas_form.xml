@@ -2,28 +2,32 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:padding="12dp">
+    android:paddingVertical="4dp">
 
     <CheckBox
         android:id="@+id/cbSelesai"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:paddingEnd="8dp" />
+        android:layout_height="wrap_content" />
 
     <EditText
         android:id="@+id/etJudul"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="6dp"
         android:layout_weight="1"
         android:hint="Judul subtugas"
         android:inputType="text"
         android:textSize="14sp" />
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnHapus"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:minWidth="0dp"
         android:text="Hapus"
+        android:textColor="@color/error"
         android:textSize="12sp" />
 </LinearLayout>

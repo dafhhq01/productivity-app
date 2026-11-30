@@ -1,87 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="16dp">
+    android:background="@color/background_light"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
-    <EditText
-        android:id="@+id/etJudul"
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="@string/judul_tugas"
-        android:inputType="text" />
-
-    <EditText
-        android:id="@+id/etDeskripsi"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="@string/deskripsi"
-        android:inputType="textMultiLine"
-        android:lines="3"
-        android:layout_marginTop="8dp" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginTop="8dp">
-
-        <Button
-            android:id="@+id/btnTenggat"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/tenggat" />
-
-        <Button
-            android:id="@+id/btnHapusTanggal"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/hapus_tanggal" />
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/tvTenggat"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textSize="14sp"
-        android:layout_marginTop="4dp" />
-
-    <CheckBox
-        android:id="@+id/cbMendesak"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/mendesak"
-        android:layout_marginTop="8dp" />
-
-    <CheckBox
-        android:id="@+id/cbPenting"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/penting" />
-
-    <EditText
-        android:id="@+id/etTujuanHarada"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="@string/tujuan_harada"
-        android:inputType="text"
-        android:layout_marginTop="8dp" />
-
-    <CheckBox
-        android:id="@+id/cbSelesai"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/selesai"
-        android:layout_marginTop="8dp" />
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/subtugas"
-        android:textStyle="bold"
-        android:layout_marginTop="16dp" />
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/primary"
+        app:navigationIcon="@drawable/ic_back"
+        app:titleTextColor="@color/white" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -89,39 +21,157 @@
         android:layout_weight="1">
 
         <LinearLayout
-            android:id="@+id/llSubtugas"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical" />
-    </ScrollView>
+            android:orientation="vertical"
+            android:padding="16dp">
 
-    <Button
-        android:id="@+id/btnTambahSubtugas"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/tambah_subtugas"
-        android:layout_marginTop="8dp" />
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/judul_tugas">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etJudul"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:hint="@string/deskripsi">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etDeskripsi"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:inputType="textMultiLine"
+                    android:minLines="3" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTenggat"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/tenggat" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnHapusTanggal"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/hapus_tanggal"
+                    android:textColor="@color/error" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvTenggat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
+
+            <CheckBox
+                android:id="@+id/cbMendesak"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/mendesak" />
+
+            <CheckBox
+                android:id="@+id/cbPenting"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/penting" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="@string/tujuan_harada">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etTujuanHarada"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <CheckBox
+                android:id="@+id/cbSelesai"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/selesai" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/subtugas"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/llSubtugas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="vertical" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTambahSubtugas"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/tambah_subtugas" />
+        </LinearLayout>
+    </ScrollView>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@color/card_surface"
+        android:elevation="4dp"
         android:orientation="horizontal"
-        android:layout_marginTop="8dp">
+        android:padding="12dp">
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSimpan"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/simpan" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnHapus"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
             android:layout_weight="1"
             android:text="@string/hapus"
+            android:textColor="@color/error"
             android:visibility="gone"
-            android:layout_marginStart="8dp" />
+            app:strokeColor="@color/error" />
     </LinearLayout>
 </LinearLayout>
