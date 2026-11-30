@@ -47,14 +47,16 @@ class TransaksiFragment : Fragment() {
     }
 
     private fun loadData() {
-        lifecycleScope.launch {
-            val db = AppDatabase.getInstance(requireContext())
+        viewLifecycleOwner.lifecycleScope.launch {
+            val ctx = context ?: return@launch
+            val db = AppDatabase.getInstance(ctx)
             val awalanBulan = Hitung.awalanBulan(tahun, bulan)
             
             val transaksi = db.transaksiDao().getByBulan(awalanBulan)
             val pemasukan = db.transaksiDao().sumPemasukanBulan(awalanBulan)
             val pengeluaran = db.transaksiDao().sumPengeluaranBulan(awalanBulan)
             val selisih = pemasukan - pengeluaran
+            if (_binding == null || !isAdded) return@launch
             
             val judul = "${Konstanta.BULAN_NAMA[bulan - 1]} $tahun"
             binding.tvBulan.text = judul

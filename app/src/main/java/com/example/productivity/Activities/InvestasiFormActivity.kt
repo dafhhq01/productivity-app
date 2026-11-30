@@ -25,7 +25,10 @@ class InvestasiFormActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         investasiId = intent.getIntExtra("id", -1)
-        tanggalMulai = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Calendar.getInstance().time)
+        binding.toolbar.title = if (investasiId == -1) "Tambah Investasi" else "Edit Investasi"
+        binding.toolbar.setNavigationOnClickListener { finish() }
+
+        tanggalMulai = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Calendar.getInstance().time)
 
         binding.btnTanggalMulai.setOnClickListener { pilihTanggal() }
         binding.btnSimpan.setOnClickListener { simpan() }
@@ -45,8 +48,8 @@ class InvestasiFormActivity : AppCompatActivity() {
             val investasi = db.investasiDao().getById(investasiId) ?: return@launch
 
             binding.etNama.setText(investasi.nama)
-            binding.etModal.setText(investasi.modal.toString())
-            binding.etBunga.setText(investasi.bungaTahunan.toString())
+            binding.etModal.setText(investasi.modal.toBigDecimal().stripTrailingZeros().toPlainString())
+            binding.etBunga.setText(investasi.bungaTahunan.toBigDecimal().stripTrailingZeros().toPlainString())
             tanggalMulai = investasi.tanggalMulai
             updateViewTanggal()
         }
@@ -63,7 +66,7 @@ class InvestasiFormActivity : AppCompatActivity() {
             this,
             { _, tahun, bulan, tanggal ->
                 val bulanFix = bulan + 1
-                tanggalMulai = String.format("%04d-%02d-%02d", tahun, bulanFix, tanggal)
+                tanggalMulai = String.format(Locale.US, "%04d-%02d-%02d", tahun, bulanFix, tanggal)
                 updateViewTanggal()
             },
             cal.get(Calendar.YEAR),
@@ -117,14 +120,14 @@ class InvestasiFormActivity : AppCompatActivity() {
             return
         }
 
-        val hariIni = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Calendar.getInstance().time)
+        val hariIni = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Calendar.getInstance().time)
         if (tanggalMulai > hariIni) {
             Toast.makeText(this, "Tanggal mulai tidak boleh di masa depan", Toast.LENGTH_SHORT).show()
             return
         }
 
         val investasi = Investasi(
-            id = investasiId,
+            id = if (investasiId == -1) 0 else investasiId,
             nama = nama,
             modal = modal,
             bungaTahunan = bunga,

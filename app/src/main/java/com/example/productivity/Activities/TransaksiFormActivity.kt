@@ -27,7 +27,10 @@ class TransaksiFormActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         transaksiId = intent.getIntExtra("id", -1)
-        tanggalTransaksi = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Calendar.getInstance().time)
+        binding.toolbar.title = if (transaksiId == -1) "Tambah Transaksi" else "Edit Transaksi"
+        binding.toolbar.setNavigationOnClickListener { finish() }
+
+        tanggalTransaksi = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Calendar.getInstance().time)
 
         val adapterJenis = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, Konstanta.JENIS_TRANSAKSI)
         binding.spJenis.adapter = adapterJenis
@@ -52,9 +55,9 @@ class TransaksiFormActivity : AppCompatActivity() {
             val db = AppDatabase.getInstance(this@TransaksiFormActivity)
             val transaksi = db.transaksiDao().getById(transaksiId) ?: return@launch
 
-            binding.spJenis.setSelection(Konstanta.JENIS_TRANSAKSI.indexOf(transaksi.jenis))
-            binding.spKategori.setSelection(Konstanta.KATEGORI_LENGKAP.indexOf(transaksi.kategori))
-            binding.etJumlah.setText(transaksi.jumlah.toString())
+            binding.spJenis.setSelection(Konstanta.JENIS_TRANSAKSI.indexOf(transaksi.jenis).coerceAtLeast(0))
+            binding.spKategori.setSelection(Konstanta.KATEGORI_LENGKAP.indexOf(transaksi.kategori).coerceAtLeast(0))
+            binding.etJumlah.setText(transaksi.jumlah.toBigDecimal().stripTrailingZeros().toPlainString())
             tanggalTransaksi = transaksi.tanggal
             updateViewTanggal()
             binding.etCatatan.setText(transaksi.catatan)
@@ -72,7 +75,7 @@ class TransaksiFormActivity : AppCompatActivity() {
             this,
             { _, tahun, bulan, tanggal ->
                 val bulanFix = bulan + 1
-                tanggalTransaksi = String.format("%04d-%02d-%02d", tahun, bulanFix, tanggal)
+                tanggalTransaksi = String.format(Locale.US, "%04d-%02d-%02d", tahun, bulanFix, tanggal)
                 updateViewTanggal()
             },
             cal.get(Calendar.YEAR),
@@ -116,7 +119,7 @@ class TransaksiFormActivity : AppCompatActivity() {
         }
 
         val transaksi = Transaksi(
-            id = transaksiId,
+            id = if (transaksiId == -1) 0 else transaksiId,
             jenis = jenis,
             kategori = kategori,
             jumlah = jumlah,

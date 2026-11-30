@@ -32,8 +32,9 @@ class DashboardFragment : Fragment() {
     }
 
     private fun loadData() {
-        lifecycleScope.launch {
-            val db = AppDatabase.getInstance(requireContext())
+        viewLifecycleOwner.lifecycleScope.launch {
+            val ctx = context ?: return@launch
+            val db = AppDatabase.getInstance(ctx)
             
             val tahun = Calendar.getInstance().get(Calendar.YEAR)
             val bulan = Calendar.getInstance().get(Calendar.MONTH) + 1
@@ -59,6 +60,8 @@ class DashboardFragment : Fragment() {
                 totalModal += inv.modal
             }
             
+            if (_binding == null || !isAdded) return@launch
+
             binding.tvTugasBelumSelesai.text = tugasBelumSelesai.toString()
             binding.tvPemasukanBulanIni.text = Hitung.formatRupiah(pemasukan)
             binding.tvPengeluaranBulanIni.text = Hitung.formatRupiah(pengeluaran)

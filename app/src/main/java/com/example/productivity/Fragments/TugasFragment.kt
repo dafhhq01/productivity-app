@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.productivity.Activities.TugasFormActivity
 import com.example.productivity.Adapters.TugasAdapter
 import com.example.productivity.Data.AppDatabase
+import com.example.productivity.Util.Hitung
 import com.example.productivity.databinding.FragmentTugasBinding
 import kotlinx.coroutines.launch
 
@@ -36,8 +37,6 @@ class TugasFragment : Fragment() {
             intent.putExtra("id", -1)
             startActivity(intent)
         }
-        
-        loadTugas()
     }
 
     override fun onResume() {
@@ -46,9 +45,16 @@ class TugasFragment : Fragment() {
     }
 
     private fun loadTugas() {
-        lifecycleScope.launch {
-            val db = AppDatabase.getInstance(requireContext())
+        viewLifecycleOwner.lifecycleScope.launch {
+            val ctx = context ?: return@launch
+            val db = AppDatabase.getInstance(ctx)
             val daftarTugas = db.tugasDao().getAll()
+            val progressMap = mutableMapOf<Int, Int>()
+            for (tugas in daftarTugas) {
+                val subtugas = db.subtugasDao().getByTugasId(tugas.id)
+                progressMap[tugas.id] = Hitung.hitungProgress(tugas.selesai, subtugas.map { it.selesai })
+            }
+            if (_binding == null || !isAdded) return@launch
             
             if (daftarTugas.isEmpty()) {
                 binding.rvTugas.visibility = View.GONE
@@ -57,7 +63,7 @@ class TugasFragment : Fragment() {
                 binding.rvTugas.visibility = View.VISIBLE
                 binding.tvKosong.visibility = View.GONE
                 
-                val adapter = TugasAdapter(daftarTugas) { tugas ->
+                val adapter = TugasAdapter(daftarTugas, progressMap) { tugas ->
                     val intent = Intent(requireContext(), TugasFormActivity::class.java)
                     intent.putExtra("id", tugas.id)
                     startActivity(intent)

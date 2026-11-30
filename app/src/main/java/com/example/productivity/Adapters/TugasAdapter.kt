@@ -1,5 +1,6 @@
 package com.example.productivity.Adapters
 
+import android.graphics.Paint
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
@@ -11,6 +12,7 @@ import java.util.Locale
 
 class TugasAdapter(
     private val daftarTugas: List<Tugas>,
+    private val progressMap: Map<Int, Int>,
     private val onItemClick: (Tugas) -> Unit
 ) : RecyclerView.Adapter<TugasAdapter.TugasViewHolder>() {
 
@@ -22,7 +24,7 @@ class TugasAdapter(
             
             if (tugas.tenggat.isNotEmpty()) {
                 try {
-                    val sdf = SimpleDateFormat("yyyy-MM-dd", Locale("id", "ID"))
+                    val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.US)
                     val date = sdf.parse(tugas.tenggat)
                     val sdOut = SimpleDateFormat("d MMM yyyy", Locale("id", "ID"))
                     binding.tvTenggat.text = sdOut.format(date ?: tugas.tenggat)
@@ -30,12 +32,17 @@ class TugasAdapter(
                     binding.tvTenggat.text = tugas.tenggat
                 }
             } else {
-                binding.tvTenggat.text = "-"
+                binding.tvTenggat.text = "Tanpa tenggat"
             }
             
-            val progress = if (daftarTugas.isNotEmpty()) 100 else 0
+            val progress = progressMap[tugas.id] ?: if (tugas.selesai) 100 else 0
             binding.progressBar.progress = progress
             binding.tvPersen.text = "$progress%"
+            if (progress >= 100) {
+                binding.tvJudul.paintFlags = binding.tvJudul.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
+            } else {
+                binding.tvJudul.paintFlags = binding.tvJudul.paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
+            }
             
             if (tugas.tujuanHarada.isNotEmpty()) {
                 binding.tvTujuanHarada.text = tugas.tujuanHarada

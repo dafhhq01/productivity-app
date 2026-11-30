@@ -22,7 +22,6 @@ class TugasFormActivity : AppCompatActivity() {
     private lateinit var binding: ActivityTugasFormBinding
     private var tugasId = -1
     private var tanggalTenggat = ""
-    private val daftarSubtugas = mutableListOf<Subtugas>()
     private val daftarViewsSubtugas = mutableListOf<ItemSubtugasFormBinding>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -31,6 +30,9 @@ class TugasFormActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         tugasId = intent.getIntExtra("id", -1)
+
+        binding.toolbar.title = if (tugasId == -1) "Tambah Tugas" else "Edit Tugas"
+        binding.toolbar.setNavigationOnClickListener { finish() }
 
         binding.btnTenggat.setOnClickListener { pilihTanggal() }
         binding.btnHapusTanggal.setOnClickListener { hapusTanggal() }
@@ -41,6 +43,8 @@ class TugasFormActivity : AppCompatActivity() {
         if (tugasId != -1) {
             binding.btnHapus.visibility = android.view.View.VISIBLE
             loadData()
+        } else {
+            updateViewTenggat()
         }
     }
 
@@ -59,8 +63,6 @@ class TugasFormActivity : AppCompatActivity() {
             binding.cbSelesai.isChecked = tugas.selesai
 
             val subtugas = db.subtugasDao().getByTugasId(tugasId)
-            daftarSubtugas.addAll(subtugas)
-            
             for (st in subtugas) {
                 tambahBariSubtugas(st.judul, st.selesai)
             }
@@ -80,7 +82,7 @@ class TugasFormActivity : AppCompatActivity() {
             this,
             { _, tahun, bulan, tanggal ->
                 val bulanFix = bulan + 1
-                tanggalTenggat = String.format("%04d-%02d-%02d", tahun, bulanFix, tanggal)
+                tanggalTenggat = String.format(Locale.US, "%04d-%02d-%02d", tahun, bulanFix, tanggal)
                 updateViewTenggat()
             },
             cal.get(Calendar.YEAR),
@@ -139,7 +141,7 @@ class TugasFormActivity : AppCompatActivity() {
         val selesai = binding.cbSelesai.isChecked
 
         val tugas = Tugas(
-            id = tugasId,
+            id = if (tugasId == -1) 0 else tugasId,
             judul = judul,
             deskripsi = deskripsi,
             tenggat = tanggalTenggat,

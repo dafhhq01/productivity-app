@@ -22,6 +22,9 @@ class BudgetFormActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         budgetId = intent.getIntExtra("id", -1)
+        binding.toolbar.title = if (budgetId == -1) "Tambah Budget" else "Edit Budget"
+        binding.toolbar.setNavigationOnClickListener { finish() }
+
         val tahunIntent = intent.getIntExtra("tahun", java.util.Calendar.getInstance().get(java.util.Calendar.YEAR))
         val bulanIntent = intent.getIntExtra("bulan", java.util.Calendar.getInstance().get(java.util.Calendar.MONTH) + 1)
 
@@ -45,8 +48,8 @@ class BudgetFormActivity : AppCompatActivity() {
             val db = AppDatabase.getInstance(this@BudgetFormActivity)
             val budget = db.budgetDao().getById(budgetId) ?: return@launch
 
-            binding.spKategori.setSelection(Konstanta.KATEGORI_BUDGET.indexOf(budget.kategori))
-            binding.etJumlah.setText(budget.jumlah.toString())
+            binding.spKategori.setSelection(Konstanta.KATEGORI_BUDGET.indexOf(budget.kategori).coerceAtLeast(0))
+            binding.etJumlah.setText(budget.jumlah.toBigDecimal().stripTrailingZeros().toPlainString())
             binding.etTahun.setText(budget.tahun.toString())
             binding.etBulan.setText(budget.bulan.toString())
         }
@@ -109,7 +112,7 @@ class BudgetFormActivity : AppCompatActivity() {
                 }
 
                 val budget = Budget(
-                    id = budgetId,
+                    id = if (budgetId == -1) 0 else budgetId,
                     kategori = kategori,
                     jumlah = jumlah,
                     tahun = tahun,

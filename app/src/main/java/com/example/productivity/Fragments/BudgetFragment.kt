@@ -48,8 +48,9 @@ class BudgetFragment : Fragment() {
     }
 
     private fun loadData() {
-        lifecycleScope.launch {
-            val db = AppDatabase.getInstance(requireContext())
+        viewLifecycleOwner.lifecycleScope.launch {
+            val ctx = context ?: return@launch
+            val db = AppDatabase.getInstance(ctx)
             val awalanBulan = Hitung.awalanBulan(tahun, bulan)
             
             val budgets = db.budgetDao().getByBulan(tahun, bulan)
@@ -62,6 +63,7 @@ class BudgetFragment : Fragment() {
             }
             
             val judul = "${Konstanta.BULAN_NAMA[bulan - 1]} $tahun"
+            if (_binding == null || !isAdded) return@launch
             binding.tvBulan.text = judul
             
             if (daftarRingkasan.isEmpty()) {

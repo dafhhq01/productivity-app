@@ -43,8 +43,9 @@ class InvestasiFragment : Fragment() {
     }
 
     private fun loadData() {
-        lifecycleScope.launch {
-            val db = AppDatabase.getInstance(requireContext())
+        viewLifecycleOwner.lifecycleScope.launch {
+            val ctx = context ?: return@launch
+            val db = AppDatabase.getInstance(ctx)
             val investasi = db.investasiDao().getAll()
             
             val hariIni = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Calendar.getInstance().time)
@@ -58,6 +59,8 @@ class InvestasiFragment : Fragment() {
                 totalNilaiSekarang += nilaiSekarang
             }
             
+            if (_binding == null || !isAdded) return@launch
+
             binding.tvTotalModal.text = "Total Modal: ${Hitung.formatRupiah(totalModal)}"
             binding.tvTotalNilaiSekarang.text = "Total Nilai: ${Hitung.formatRupiah(totalNilaiSekarang)}"
             
