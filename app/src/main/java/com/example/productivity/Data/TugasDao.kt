@@ -15,12 +15,12 @@ interface TugasDao {
     suspend fun getById(id: Int): Tugas?
 
     @Insert
-    fun insert(tugas: Tugas): Long
+    suspend fun insert(tugas: Tugas): Long
 
     @Update
-    fun update(tugas: Tugas)
+    suspend fun update(tugas: Tugas)
 
     @Delete
-    fun delete(tugas: Tugas)
+    suspend fun delete(tugas: Tugas)
 }
 

@@ -18,11 +18,11 @@ interface BudgetDao {
     suspend fun countDuplikat(kategori: String, tahun: Int, bulan: Int, idSelf: Int): Int
 
     @Insert
-    fun insert(budget: Budget): Long
+    suspend fun insert(budget: Budget): Long
 
     @Update
-    fun update(budget: Budget)
+    suspend fun update(budget: Budget)
 
     @Delete
-    fun delete(budget: Budget)
+    suspend fun delete(budget: Budget)
 }

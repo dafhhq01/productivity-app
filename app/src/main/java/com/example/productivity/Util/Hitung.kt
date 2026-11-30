@@ -51,10 +51,11 @@ object Hitung {
 
     fun formatRupiah(angka: Double): String {
         val nf = NumberFormat.getNumberInstance(Locale("id", "ID"))
-        return "Rp" + nf.format(angka.toLong())
+        val nilai = angka.toLong()
+        return if (nilai < 0) "-Rp" + nf.format(-nilai) else "Rp" + nf.format(nilai)
     }
 
     fun awalanBulan(tahun: Int, bulan: Int): String {
-        return String.format("%04d-%02d", tahun, bulan)
+        return String.format(Locale.US, "%04d-%02d", tahun, bulan)
     }
 }

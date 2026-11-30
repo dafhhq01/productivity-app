@@ -15,11 +15,11 @@ interface InvestasiDao {
     suspend fun getById(id: Int): Investasi?
 
     @Insert
-    fun insert(investasi: Investasi): Long
+    suspend fun insert(investasi: Investasi): Long
 
     @Update
-    fun update(investasi: Investasi)
+    suspend fun update(investasi: Investasi)
 
     @Delete
-    fun delete(investasi: Investasi)
+    suspend fun delete(investasi: Investasi)
 }

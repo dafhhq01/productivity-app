@@ -12,14 +12,14 @@ interface SubtugasDao {
     suspend fun getByTugasId(tugasId: Int): List<Subtugas>
 
     @Insert
-    fun insert(subtugas: Subtugas): Long
+    suspend fun insert(subtugas: Subtugas): Long
 
     @Update
-    fun update(subtugas: Subtugas)
+    suspend fun update(subtugas: Subtugas)
 
     @Delete
-    fun delete(subtugas: Subtugas)
+    suspend fun delete(subtugas: Subtugas)
 
     @Query("DELETE FROM subtugas WHERE tugasId = :tugasId")
-    fun deleteByTugasId(tugasId: Int)
+    suspend fun deleteByTugasId(tugasId: Int)
 }

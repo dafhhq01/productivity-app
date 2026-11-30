@@ -24,11 +24,11 @@ interface TransaksiDao {
     suspend fun sumPengeluaranKategori(kategori: String, awalanBulan: String): Double
 
     @Insert
-    fun insert(transaksi: Transaksi): Long
+    suspend fun insert(transaksi: Transaksi): Long
 
     @Update
-    fun update(transaksi: Transaksi)
+    suspend fun update(transaksi: Transaksi)
 
     @Delete
-    fun delete(transaksi: Transaksi)
+    suspend fun delete(transaksi: Transaksi)
 }
